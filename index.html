@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Akanksha Yadav | A Special Celebration</title>
+<meta name="description" content="A beautiful cinematic birthday surprise created specially for Akanksha Yadav, filled with memories, happiness and heartfelt wishes.">
+<meta name="theme-color" content="#050505">
+<!-- Open Graph / WhatsApp preview. After deploying, change og:image and og:url to your full public URL. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy Birthday Akanksha Yadav | A Special Celebration">
+<meta property="og:description" content="A beautiful cinematic birthday surprise created specially for Akanksha Yadav, filled with memories, happiness and heartfelt wishes.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<main id="app">
+
+  <!-- SCENE 1 · The secret invitation -->
+  <section class="scene active" id="scene1" aria-label="Secret invitation">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="line l1" data-t="openingMessage"></p>
+      <p class="line l2" data-t="openingLine2"></p>
+      <h1 class="line l3" data-t="openingLine3"></h1>
+      <button class="btn gold pulse" id="openBtn" data-t="openButton"></button>
+      <p class="credit" data-credit></p>
+    </div>
+  </section>
+
+  <!-- SCENE 2 · Grand birthday reveal -->
+  <section class="scene" id="scene2" aria-label="Birthday reveal">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="countdown" id="countdown" aria-live="polite"><span id="cdNum">3</span></div>
+      <div class="reveal" id="reveal" hidden>
+        <p class="hb" id="hbText"></p>
+        <h2 class="bigname" id="bigName"></h2>
+        <p class="sub" data-t="birthdayMessage"></p>
+        <button class="btn next fade" data-next data-t="nextButton" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3 · Gallery -->
+  <section class="scene" id="scene3" aria-label="Photo gallery">
+    <div class="inner top">
+      <h2 class="title" data-t="galleryHeading"></h2>
+      <div class="strip-wrap">
+        <button class="strip-btn" id="stripPrev" aria-label="Scroll photos left">&#8249;</button>
+        <div class="strip" id="strip" tabindex="0" role="list" aria-label="Photo gallery"></div>
+        <button class="strip-btn" id="stripNext" aria-label="Scroll photos right">&#8250;</button>
+      </div>
+      <p class="hint" data-t="swipeHint"></p>
+      <button class="btn next" data-next data-t="nextButton"></button>
+    </div>
+  </section>
+
+  <!-- SCENE 4 · Letter -->
+  <section class="scene" id="scene4" aria-label="A special letter">
+    <div class="inner">
+      <h2 class="title" data-t="letterHeading"></h2>
+      <div class="stage">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-front"></div>
+          <div class="flap"></div>
+          <div class="seal" id="seal" aria-hidden="true"></div>
+        </div>
+        <article class="paper" id="paper" aria-live="polite">
+          <div id="letterText"></div>
+        </article>
+      </div>
+      <button class="btn gold" id="letterBtn" data-t="letterButton"></button>
+      <button class="btn next fade" data-next data-t="nextButton" hidden></button>
+    </div>
+  </section>
+
+  <!-- SCENE 5 · Make a wish -->
+  <section class="scene" id="scene5" aria-label="Make a wish">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="wish-line" data-t="wishText"></p>
+      <div class="cake-wrap" id="cakeWrap">
+        <div class="cake-glow"></div>
+        <svg id="cake" viewBox="0 0 300 330" role="img" aria-label="A black and gold birthday cake with five lit candles">
+          <defs>
+            <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#8a6d1b"/><stop offset=".35" stop-color="#F5DEB3"/><stop offset=".6" stop-color="#D4AF37"/><stop offset="1" stop-color="#7a5f14"/></linearGradient>
+            <linearGradient id="gTier" x1="0" x2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset=".3" stop-color="#2a2a2a"/><stop offset=".55" stop-color="#151515"/><stop offset="1" stop-color="#050505"/></linearGradient>
+            <radialGradient id="gFlame" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#FFD700"/><stop offset="1" stop-color="#ff8c1a" stop-opacity=".9"/></radialGradient>
+            <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse cx="150" cy="306" rx="134" ry="14" fill="url(#gGold)"/>
+          <ellipse cx="150" cy="300" rx="134" ry="12" fill="#1a1a1a" stroke="#D4AF37" stroke-opacity=".6"/>
+          <rect x="28" y="214" width="244" height="86" rx="12" fill="url(#gTier)" stroke="#D4AF37" stroke-opacity=".45"/>
+          <rect x="28" y="214" width="244" height="12" rx="6" fill="url(#gGold)"/>
+          <line x1="44" y1="263" x2="256" y2="263" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12"/>
+          <rect x="62" y="156" width="176" height="60" rx="11" fill="url(#gTier)" stroke="#D4AF37" stroke-opacity=".45"/>
+          <rect x="62" y="156" width="176" height="11" rx="5" fill="url(#gGold)"/>
+          <line x1="76" y1="193" x2="224" y2="193" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12"/>
+          <rect x="92" y="108" width="116" height="50" rx="10" fill="url(#gTier)" stroke="#D4AF37" stroke-opacity=".45"/>
+          <rect x="92" y="108" width="116" height="10" rx="5" fill="url(#gGold)"/>
+          <line x1="106" y1="136" x2="194" y2="136" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12"/>
+          <g id="candles"></g>
+        </svg>
+      </div>
+      <div class="row" id="wishRow">
+        <button class="btn gold" id="blowBtn" data-t="blowButton"></button>
+        <button class="btn" id="micBtn" data-t="micButton"></button>
+      </div>
+      <p class="mic-note" id="micNote" aria-live="polite"></p>
+      <p class="wish-done" id="wishDone" data-t="wishDone"></p>
+      <button class="btn next fade" data-next data-t="nextButton" hidden></button>
+    </div>
+  </section>
+
+  <!-- SCENE 6 · Mystery gift -->
+  <section class="scene" id="scene6" aria-label="Mystery gift">
+    <div class="inner">
+      <h2 class="title" data-t="giftHeading"></h2>
+      <div class="stage gift-stage">
+        <div class="gift" id="gift">
+          <div class="beam"></div>
+          <div class="g-box"><i class="rv"></i><i class="rh"></i></div>
+          <div class="g-lid"><i class="rv"></i><div class="bow"><i></i><i></i><b></b></div></div>
+        </div>
+        <figure class="gift-card" id="giftCard">
+          <img id="giftImg" alt="" width="340" height="425">
+          <figcaption>
+            <h3 id="giftTitle"></h3>
+            <p id="giftMsg"></p>
+          </figcaption>
+        </figure>
+      </div>
+      <button class="btn gold" id="giftBtn" data-t="giftButton"></button>
+      <button class="btn next fade" data-next data-t="nextButton" hidden></button>
+    </div>
+  </section>
+
+  <!-- SCENE 7 · Beauty of special memories -->
+  <section class="scene" id="scene7" aria-label="Special memories">
+    <div class="inner top">
+      <h2 class="title" data-t="memoriesHeading"></h2>
+      <div class="memo" id="memo"></div>
+      <p class="emotional" id="memoText"></p>
+      <button class="btn next" data-next data-t="nextButton"></button>
+    </div>
+  </section>
+
+  <!-- SCENE 8 · Grand finale -->
+  <section class="scene" id="scene8" aria-label="Grand finale">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="hb" data-t="birthdayTitle"></p>
+      <h2 class="bigname" id="finaleName"></h2>
+      <p class="wish1" data-t="finaleWish1"></p>
+      <p class="wish2" data-t="finaleWish2"></p>
+      <p class="sign" data-t="finaleSign"></p>
+      <button class="btn gold" id="replayBtn" data-t="replayButton"></button>
+      <p class="credit" data-credit></p>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="sweep" aria-hidden="true"></div>
+<nav id="dots" aria-hidden="true"></nav>
+
+<!-- Fullscreen lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close photo viewer">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+</div>
+
+<!-- Floating music player -->
+<div id="player" role="group" aria-label="Music player">
+  <button id="mPlay" aria-label="Play music" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  </button>
+  <button id="mMute" aria-label="Mute music" aria-pressed="false">
+    <svg class="i-on" viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9zm11.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5z" fill="currentColor"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9zm11 .6L16.4 8 19 10.6 21.6 8 23 9.4 20.4 12 23 14.6 21.6 16 19 13.4 16.4 16 15 14.6 17.6 12z" fill="currentColor"/></svg>
+  </button>
+  <input id="mVol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+</div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#D4AF37;background:#050505;text-align:center;padding:2rem">Please enable JavaScript to open your surprise.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/music.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/letter.js"></script>
+<script src="js/cake.js"></script>
+<script src="js/gift.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

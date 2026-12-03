@@ -1,0 +1,37 @@
+/* Keyframes */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes goldShift{from{background-position:0 0}to{background-position:-220% 0}}
+@keyframes foil{from{background-position:0 0}to{background-position:-200% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes cdPop{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes nameIn{from{opacity:0;transform:scale(.88);filter:blur(10px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 18px rgba(212,175,55,.25))}}
+@keyframes flicker{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.88,1.1) rotate(2.5deg)}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:.5}100%{opacity:0;transform:translate(var(--sx),-70px) scale(2.8)}}
+@keyframes shake{0%,100%{transform:none}15%{transform:translateX(-6px) rotate(-3deg)}30%{transform:translateX(6px) rotate(3deg)}45%{transform:translateX(-5px) rotate(-2deg)}60%{transform:translateX(5px) rotate(2deg)}80%{transform:translateX(-2px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 22px rgba(212,175,55,.3)}50%{box-shadow:0 0 46px rgba(255,215,0,.65)}}
+.btn.fade{animation:rise .9s both}
+.btn.pulse{animation:goldShift 5s linear infinite,pulseGlow 2.4s ease-in-out infinite}
+
+/* Golden light sweep used between scenes */
+#sweep{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,215,0,.55),rgba(212,175,55,.2) 40%,transparent 70%)}
+#sweep.run{animation:sweepFlash 1.15s ease-in-out}
+@keyframes sweepFlash{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.6)}}
+
+/* Hover only on devices that can hover */
+@media (hover:hover){
+  .frame:hover{transform:translateY(-6px);box-shadow:0 0 0 3px #050505,0 0 0 4px rgba(212,175,55,.6),0 24px 50px rgba(212,175,55,.22)}
+  .strip-btn{display:grid}
+}
+
+/* Reduced motion: keep everything, drop the movement */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rays{animation:none}
+  #scene1 .line,#scene1 #openBtn,#scene1 .credit,.sub,.hb .w span,.bigname .nline{opacity:1}
+  .scene{transition:opacity .2s}
+}

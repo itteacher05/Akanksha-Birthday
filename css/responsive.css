@@ -1,0 +1,24 @@
+/* Mobile-first adjustments (base styles already target phones) */
+@media (max-width:420px){
+  #mVol{width:54px}
+  .btn{padding:.8rem 1.4rem;letter-spacing:.1em}
+  .credit{font-size:10px}
+  .lightbox figure{padding:0 .6rem}
+  .lb-nav{top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:none}
+  .lb-prev{left:22%}.lb-next{right:22%}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .inner{padding-top:2.4rem;padding-bottom:4.5rem;gap:.7rem}
+  .countdown{font-size:30vh}
+  .bigname{font-size:clamp(2rem,12vh,4.5rem)}
+  .cake-wrap{width:min(34vh,220px)}
+  .paper{max-height:55vh}
+  .gift-stage{min-height:340px}
+  .card{flex-basis:min(44vh,240px)}
+}
+@media (min-width:768px){
+  .inner{gap:1.4rem}
+  .strip{padding-left:calc(50vw - 150px);padding-right:calc(50vw - 150px)}
+  .memo{gap:1.4rem;max-width:640px}
+  .btn{font-size:.9rem}
+}
